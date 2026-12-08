@@ -1,0 +1,3 @@
+interface:
+  display_name: "Quick 协作"
+  short_description: "通过 Codex 内置浏览器与 AWS Quick 协作完成规划、调研、分析、写作、实现和验收"
