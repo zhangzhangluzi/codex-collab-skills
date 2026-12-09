@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muse 协作"
+  short_description: "在同一 Muse 旁聊协作调研、直接改代码和操作已授权服务器，按原编号核验。"
+  default_prompt: "用 $muse-collab 在当前聊天绑定的 Muse 旁聊完成指定任务，按原编号回读并核验执行结果。"

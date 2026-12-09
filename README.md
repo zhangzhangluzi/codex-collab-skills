@@ -1,19 +1,21 @@
 # Codex 协作技能
 
-`gemini-collab` 和 `quick-collab` 让 Codex 通过内置浏览器发出协作请求，按原编号读回同一轮答复，并核验结果。可以单独安装任意一个技能。
+用 Codex 内置浏览器与 Gemini、AWS Quick 或 Muse 协作，按原编号找回同一轮答复并核验结果。每个技能都可以单独安装。
 
-| 技能 | 用途 |
-| --- | --- |
-| [gemini-collab](gemini-collab/SKILL.md) | 优先使用 Gemini 网页任务模式。额度用尽时按原轮状态转 Notebook。 |
-| [quick-collab](quick-collab/SKILL.md) | 使用 AWS Quick 的已核验会话，按 `conversationId` 和请求编号恢复。 |
+| 技能 | 用途 | 下载 |
+| --- | --- | --- |
+| [gemini-collab](gemini-collab/SKILL.md) | 优先使用 Gemini 网页任务模式。额度用尽时按原轮状态转 Notebook。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.0.0/gemini-collab.zip) |
+| [quick-collab](quick-collab/SKILL.md) | 使用 AWS Quick 的已核验会话，按 `conversationId` 和请求编号恢复。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.0.0/quick-collab.zip) |
+| [muse-collab](muse-collab/SKILL.md) | 在同一 Muse 旁聊发起协作，也可委托 Muse 直接修改代码、运行测试和操作已授权服务器。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.1.0/muse-collab.zip) |
 
 ## 安装
 
-从 GitHub Releases 下载需要的 ZIP。将其中的 `gemini-collab/` 或 `quick-collab/` 整个目录放到 `~/.codex/skills/`。已有同名技能时可先备份旧目录，再用发行包里的完整目录更新。 [GitHub Releases](https://github.com/zhangzhangluzi/codex-collab-skills/releases)
+下载所需的 ZIP，将解压得到的技能目录放到 `~/.codex/skills/`。更新已有技能时，可以先备份现有目录，再替换为发行包里的完整目录。 [GitHub Releases](https://github.com/zhangzhangluzi/codex-collab-skills/releases)
 
-安装后在 Codex 中按名称调用 `$gemini-collab` 或 `$quick-collab`。两个技能使用 Codex 桌面内置浏览器里的登录会话。Notebook 流程还使用 Python 3.10 或更新版本，以及内置浏览器中支持 `node:sqlite` 的 `cua_repl`。页面定位以简体中文界面验证。
+在 Codex 中用 `$gemini-collab`、`$quick-collab` 或 `$muse-collab` 调用对应技能。三个技能都使用 Codex 桌面内置浏览器中的登录会话，网页定位以简体中文界面验证。Gemini Notebook 另需 Python 3.10 或更新版本，以及内置浏览器中支持 `node:sqlite` 的 `cua_repl`。Muse 用 Python 3 保存本机的旁聊绑定。
 
 ## 会话设置
 
 - Gemini Notebook 首次使用时提供自己的笔记本链接，也可以用本地环境变量 `GEMINI_COLLAB_NOTEBOOK_URL` 指定预设地址。原编号读回使用本机状态库。 [Notebook 操作](gemini-collab/references/固定笔记本操作.md)
 - Quick 使用你指定或项目已核验的链接。未绑定时从登录账号的空白对话开始。 [Quick 会话操作](quick-collab/references/项目会话.md)
+- Muse 按 Codex 聊天绑定旁聊，后续任务复用同一会话。直接施工时使用 Muse 已授权且实际可达的工作区或服务器连接，并从实际入口核验结果。 [旁聊与审核](muse-collab/references/Muse网页操作.md) · [代码与服务器操作](muse-collab/references/代码与服务器操作.md)
