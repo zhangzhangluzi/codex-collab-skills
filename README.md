@@ -1,18 +1,21 @@
 # Codex 协作技能
 
-用 Codex 内置浏览器与 Gemini、AWS Quick 或 Muse 协作，按原编号找回同一轮答复并核验结果。每个技能都可以单独安装。
+用 Codex 内置浏览器与 Gemini、AWS Quick 或 Muse 协作，按原编号找回同一轮答复并核验结果。可以单独调用一项服务，也可以从「三方协作」入口发起联审。
 
 | 技能 | 用途 | 下载 |
 | --- | --- | --- |
 | [gemini-collab](gemini-collab/SKILL.md) | 优先使用 Gemini 网页任务模式。额度用尽时按原轮状态转 Notebook。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.0.0/gemini-collab.zip) |
 | [quick-collab](quick-collab/SKILL.md) | 使用 AWS Quick 的已核验会话，按 `conversationId` 和请求编号恢复。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.0.0/quick-collab.zip) |
 | [muse-collab](muse-collab/SKILL.md) | 在同一 Muse 旁聊发起协作，也可委托 Muse 直接修改代码、运行测试和操作已授权服务器。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.1.0/muse-collab.zip) |
+| [三方协作](三方协作/SKILL.md) | 一次调用三个原技能，分别提交、按原编号读回，用中文汇总。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.2.0/sanfang-collab.zip) |
 
 ## 安装
 
 下载所需的 ZIP，将解压得到的技能目录放到 `~/.codex/skills/`。更新已有技能时，可以先备份现有目录，再替换为发行包里的完整目录。 [GitHub Releases](https://github.com/zhangzhangluzi/codex-collab-skills/releases)
 
 在 Codex 中用 `$gemini-collab`、`$quick-collab` 或 `$muse-collab` 调用对应技能。三个技能都使用 Codex 桌面内置浏览器中的登录会话，网页定位以简体中文界面验证。Gemini Notebook 另需 Python 3.10 或更新版本，以及内置浏览器中支持 `node:sqlite` 的 `cua_repl`。Muse 用 Python 3 保存本机的旁聊绑定。
+
+要发起三方协作，安装上表四个技能，登录三个服务，再用 `$三方协作` 加上任务和允许共享的材料。一次输入会让 Codex 在同一轮调用三个原技能。
 
 ## 会话设置
 
