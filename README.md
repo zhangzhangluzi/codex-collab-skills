@@ -2,13 +2,13 @@
 
 用 Codex 内置浏览器与 Gemini、AWS Quick 或 Muse 协作，按原编号找回同一轮答复并核验结果。可以单独调用一项服务，也可以从「三方协作」入口发起联审。
 
-[下载四合一 ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.2.1/codex-collab-skills.zip)
+[下载四合一 ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.2.2/codex-collab-skills.zip)
 
 | 技能 | 用途 | 下载 |
 | --- | --- | --- |
 | [gemini-collab](gemini-collab/SKILL.md) | 优先使用 Gemini 网页任务模式。额度用尽时按原轮状态转 Notebook。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.0.0/gemini-collab.zip) |
 | [quick-collab](quick-collab/SKILL.md) | 使用 AWS Quick 的已核验会话，按 `conversationId` 和请求编号恢复。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.2.1/quick-collab.zip) |
-| [muse-collab](muse-collab/SKILL.md) | 在同一 Muse 旁聊发起协作，也可委托 Muse 直接修改代码、运行测试和操作已授权服务器。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.1.0/muse-collab.zip) |
+| [muse-collab](muse-collab/SKILL.md) | 在同一 Muse 旁聊发起协作，也可委托 Muse 直接修改代码、运行测试和操作已授权服务器。旧旁聊失效时可核验后改绑并保留历史。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.2.2/muse-collab.zip) |
 | [三方协作](三方协作/SKILL.md) | 一次调用三个原技能，分别提交、按原编号读回，用中文汇总。 | [ZIP](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/v1.2.0/sanfang-collab.zip) |
 
 ## 安装
