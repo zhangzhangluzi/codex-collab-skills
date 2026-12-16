@@ -2,7 +2,7 @@ const r80Series = (()=>{
  const pick=(v,i)=>Array.isArray(v)?v[i]:v
  const P=r80Policy,D=r80Driver,active=new Map(),snap=t=>t.playwright.domSnapshot(),box=t=>t.playwright.getByRole('textbox'),button=(t,name)=>t.playwright.getByRole('button',{name,exact:true}),wait=(l,timeout=16000)=>l.waitFor({state:'visible',timeout}).catch(()=>{})
  const value=async t=>(await box(t).evaluate(e=>/^(INPUT|TEXTAREA)$/.test(e.tagName)?e.value:e.innerText)).trim().replace(/\n+/g,'\n')
- async function valid(j,s){let {r,i,id,t}=j;return r.on&&!D.used.has(id)&&Date.now()<r.expires*1000&&await t.url()===r.urls[i]&&(i===2||s.includes(r.accounts[i]))&&(i!==0||s.includes('当前模式为“Neon”'))&&!await t.getJsDialog()&&!P.blocked(s)&&P.locate(s,i,r.anchors[i]).length>=(i===2?2:1)}
+ async function valid(j,s){let {r,i,id,t}=j;return r.on&&!D.used.has(id)&&Date.now()<r.expires*1000&&await t.url()===r.urls[i]&&(i!==0||s.includes('当前模式为“Neon”'))&&!await t.getJsDialog()&&!P.blocked(s)&&P.identified(s,i,r.anchors[i],r.accounts)}
  async function send(j){const {r,i,t,id,d,h,f}=j,p=t.playwright,s=await snap(t)
   if(!await valid(j,s)||s.includes(id)||await value(t)!=='')return 'hold'
   await box(t).fill(d,{timeout:4000});const b=button(t,i===1?'发送消息':'发送');await wait(b.and(p.locator('button:enabled')),4500)

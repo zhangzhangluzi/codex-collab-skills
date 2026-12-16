@@ -1,12 +1,12 @@
 # Codex 三方协作
 
-## R80 MCP 0.8.2
+## R80 MCP 0.8.3
 
-[下载独立 MCP 安装包](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/mcp-v0.8.2/r80-collab-0.8.2-release.zip) · [安装与使用](r80-collab/MCP.md) · [发布说明及校验文件](https://github.com/zhangzhangluzi/codex-collab-skills/releases/tag/mcp-v0.8.2)
+[下载独立 MCP 安装包](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/mcp-v0.8.3/r80-collab-0.8.3-release.zip) · [安装与使用](r80-collab/MCP.md) · [发布说明及校验文件](https://github.com/zhangzhangluzi/codex-collab-skills/releases/tag/mcp-v0.8.3)
 
-在同项目的前台新聊天中交代任务和可分享范围，再输入 **三方协作**。Codex 可复用已授权共享的三站会话，按上下文分工，分别发送任务并核验回复。没有具体任务时只检查调度器并待命。
+在前台聊天中说明任务和可分享范围，再输入 **三方协作**。已有绑定时复用原会话。未绑定时，明确的协作请求默认包含为本项目新建并绑定三站会话，无需再次确认。首次真实任务完成后即可绑定。仅查询、没有任务或禁止外发时不会发送消息。
 
-从旧版升级后，先在原绑定聊天中确认并开启本项目共享。详见 [同项目复用](r80-collab/MCP.md#同项目复用)。
+登录、验证码由本人处理。若明确禁止新建，工具不会新建会话。详见 [新项目首次执行](r80-collab/MCP.md#新项目首次执行) 和 [同项目复用](r80-collab/MCP.md#同项目复用)。
 
 适用于 macOS 上的 Codex 桌面端。MCP 管理计划、编号和回执，Codex 使用内置浏览器操作 Gemini、AWS Quick 和 Muse。无需安装下方 Skill。已有 Skill 可保留，避免两套工具同时操作同一会话。
 

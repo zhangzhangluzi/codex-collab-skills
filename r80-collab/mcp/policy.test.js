@@ -34,3 +34,9 @@ console.log('redirect and recent ID policy passed')
  r80Driver.read=old
  console.log('per-site drafts, expectations and duplicate suppression passed')
 })().catch(e=>{console.error(e);process.exitCode=1})
+
+const firstMuse='- paragraph: '+header(2,'M-first-1')
+assert(!r80Policy.identified(firstMuse,2,['M-first-1'],[]))
+assert(r80Policy.identified(firstMuse+' accountA',2,['M-first-1'],['','','accountA']))
+assert(!r80Policy.identified(firstMuse+' accountB',2,['M-first-1'],['','','accountA']))
+assert(!r80Policy.identified(firstMuse,2,['M-first-1','M-other-1'],[]))

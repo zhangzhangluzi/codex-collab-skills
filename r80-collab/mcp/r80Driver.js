@@ -7,7 +7,7 @@ const r80Driver = (()=>{
   recovered.add(t.id);await t.goto(url);return true
  }
  async function check(j,s){const {r,i,t}=j
-  return await t.url()===r.urls[i]&&(i===2||s.includes(r.accounts[i]))&&(i!==0||s.includes('当前模式为“Neon”'))&&!await t.getJsDialog()&&!P.blocked(s)&&P.locate(s,i,r.anchors[i]).length>=(i===2?2:1)
+  return await t.url()===r.urls[i]&&(i!==0||s.includes('当前模式为“Neon”'))&&!await t.getJsDialog()&&!P.blocked(s)&&P.identified(s,i,r.anchors[i],r.accounts)
  }
  async function read(j){const {t,id,h,f,i,body}=j,s=await snap(t)
   if(!used.has(id)||!await check(j,s)||P.hits(s,h)!==1)return 'pending'

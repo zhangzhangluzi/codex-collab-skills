@@ -127,3 +127,66 @@ class Check(unittest.TestCase):
             self.do('profile',scope='current',thread='other',project=project+'/.codex')
         with self.assertRaises(ValueError):
             self.do('bind',scope='current',thread='third',project=project,**self.bind)
+
+class FirstUse(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.env = dict(HOME=d.name, PATH=os.environ['PATH'])
+        self.ctx = dict(project=d.name, thread='first')
+        self.plan = dict(approved=True, verified=True, rounds=[dict(body='one',expect='7')])
+        self.ids = [[c+'-init-1'] for c in SITES]
+        self.urls = ['https://gemini.google.com/app/fresh',
+                     'https://quick.aws.com/sn/account/123/start/chat?conversationId=fresh',
+                     'https://muse.ai/thread/fresh']
+        self.bind = dict(verified=True, urls=self.urls, anchors=self.ids,
+                         receipts={v[0]:['7','match',0] for v in self.ids})
+
+    def lookup(self, **kw):
+        return call({**self.ctx,**kw},env=self.env,tool='lookup')
+
+    def do(self, op, **kw):
+        return call({**self.ctx,'op':op,'run':'init',**kw},env=self.env)
+
+    def test_first_project(self):
+        r = self.lookup()
+        self.assertEqual(r['route'],'unbound')
+        self.assertIn('无需再次确认',r['next'])
+        self.assertFalse((Path(self.env['HOME'])/'.codex').exists())
+        for change in [dict(approved=False),dict(verified=False),dict(rounds=[]),
+                       dict(rounds=self.plan['rounds']*2)]:
+            with self.assertRaises(ValueError):
+                self.do('plan',**{**self.plan,**change})
+        self.assertEqual(self.do('plan',**self.plan)['route'],'bootstrap')
+        self.assertEqual(self.lookup(thread='second')['route'],'pending')
+        self.assertFalse(self.lookup(thread='second')['owner'])
+        self.assertEqual(len(self.do('status')['pending']),3)
+        with self.assertRaises(ValueError):
+            self.do('plan',thread='second',run='different',**self.plan)
+        for change in [dict(verified=False),dict(thread='second'),dict(run='other'),
+                       dict(urls=self.urls[::-1]),dict(anchors=self.ids[::-1]),
+                       dict(receipts={}),dict(receipts={**self.bind['receipts'],'M-init-1':['7','absent',1999]})]:
+            with self.assertRaises(ValueError):
+                self.do('bind',**{**self.bind,**change})
+            self.assertEqual(self.lookup()['route'],'pending')
+        self.assertEqual(self.do('bind',**self.bind)['passed'],3)
+        self.assertEqual(self.lookup()['route'],'chat')
+        self.assertEqual(self.lookup(thread='second')['route'],'project')
+        self.assertEqual(self.lookup(thread='second')['anchors'],self.ids)
+        self.assertEqual(self.lookup(project=self.ctx['project']+'/.codex',thread='third')['route'],'unbound')
+        with self.assertRaises(ValueError):
+            self.do('bind',**self.bind)
+        self.do('plan',thread='second',run='next',**self.plan)
+        self.do('settle',thread='second',run='next',
+                receipts={c+'-next-1':['7','match',0] for c in SITES})
+        self.assertTrue(all(len(a)==2 for a in self.lookup()['anchors']))
+
+    def test_no_cross_project_url_reuse(self):
+        self.do('plan',**self.plan)
+        self.do('bind',**self.bind)
+        other=dict(project=self.ctx['project']+'/.codex',thread='other',run='other')
+        self.do('plan',**other,**self.plan)
+        with self.assertRaises(ValueError):
+            self.do('bind',**other,verified=True,urls=self.urls,
+                    anchors=[[c+'-other-1'] for c in SITES],
+                    receipts={c+'-other-1':['7','match',0] for c in SITES})
