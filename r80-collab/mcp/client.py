@@ -4,7 +4,7 @@ import json, sys, subprocess, select
 from pathlib import Path
 
 
-def call(args, cmd=None, env=None):
+def call(args, cmd=None, env=None, tool="collaborate"):
     cmd = cmd or [
         sys.executable,
         "-I",
@@ -41,7 +41,7 @@ def call(args, cmd=None, env=None):
             assert start["serverInfo"]["name"] == "r80_collab"
             rpc(None, "notifications/initialized", {})
             assert rpc(2, "tools/list", {})["tools"][0]["name"] == "collaborate"
-            res = rpc(3, "tools/call", dict(name="collaborate", arguments=args))
+            res = rpc(3, "tools/call", dict(name=tool, arguments=args))
             if res.get("isError"):
                 raise ValueError("hold")
             return json.loads(res["content"][0]["text"])

@@ -73,3 +73,19 @@ class Check(unittest.TestCase):
         self.assertEqual(
             self.do("settle", run="free", receipts=v, reviewed=True)["state"], "closed"
         )
+
+    def test_assess_without_scope_or_storage(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(HOME=d, PATH=os.environ["PATH"])
+            r = call({}, env=env, tool="assess")
+            self.assertEqual((r["state"], r["sent"]), ("ready", False))
+            self.assertEqual(r["sites"], ["Gemini", "Quick", "Muse"])
+            with self.assertRaises(ValueError):
+                call({"approved": True}, env=env, tool="assess")
+            self.assertFalse((Path(d) / ".codex").exists())
+
+            for args, mode in [({}, "待命"), ({"intent":"build"}, "分工开发"),
+                               ({"intent":"review","disputed":True}, "交叉验证"),
+                               ({"intent":"speed","blocked":True}, "故障排查")]:
+                self.assertEqual(call(args, env=env, tool="assess")["mode"], mode)
+            self.assertFalse((Path(d) / ".codex").exists())

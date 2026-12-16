@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess, sys, shutil, tomllib
 
 root = Path(__file__).resolve().parent / "mcp"
-dest = Path.home() / ".codex/collab-r80/app-0.8.0"
+dest = Path.home() / ".codex/collab-r80/app-0.8.1"
 f = Path.home() / ".codex/config.toml"
 before = tomllib.loads(f.read_text()) if f.exists() else {}
 name = "r80_collab"
