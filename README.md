@@ -1,4 +1,12 @@
-# Codex 协作技能
+# Codex 三方协作
+
+## R80 MCP 0.8.0
+
+[下载独立 MCP 安装包](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/mcp-v0.8.0/r80-collab-0.8.0-release.zip) · [安装与使用](r80-collab/MCP.md) · [发布说明及校验文件](https://github.com/zhangzhangluzi/codex-collab-skills/releases/tag/mcp-v0.8.0)
+
+适用于 macOS 上的 Codex 桌面端。MCP 管理计划、编号和回执，Codex 使用内置浏览器操作 Gemini、AWS Quick 和 Muse。无需安装下方 Skill。已有 Skill 可保留，避免两套工具同时操作同一会话。
+
+## Codex 协作技能 v1.2.2
 
 用 Codex 内置浏览器与 Gemini、AWS Quick 或 Muse 协作，按原编号找回同一轮答复并核验结果。可以单独调用一项服务，也可以从「三方协作」入口发起联审。
 
