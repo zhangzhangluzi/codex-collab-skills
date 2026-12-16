@@ -89,3 +89,41 @@ class Check(unittest.TestCase):
                                ({"intent":"speed","blocked":True}, "故障排查")]:
                 self.assertEqual(call(args, env=env, tool="assess")["mode"], mode)
             self.assertFalse((Path(d) / ".codex").exists())
+
+    def test_shared(self):
+        root = self.env['HOME']
+        lookup = lambda path,thread: call(dict(project=path,thread=thread),env=self.env,tool='lookup')
+        self.assertEqual(lookup(root,'fresh')['route'],'unbound')
+        with self.assertRaises(ValueError):
+            self.do('share', project=root,verified=True)
+        self.do('share', project=root,verified=True,approved=True)
+        self.assertEqual(lookup(root,'fresh')['route'],'project')
+        self.assertEqual(lookup(root+'/.codex','fresh')['route'],'unbound')
+        self.assertEqual(lookup(root,'fresh')['urls'],self.urls)
+        self.assertEqual(self.do('profile',project=root)['route'],'chat')
+        args=dict(scope='current',project=root,thread='fresh',run='newchat')
+        tasks=[dict(body=f'role-{i}',expect=str(i)) for i in range(3)]
+        plan=self.do('plan',**args,approved=True,rounds=[dict(tasks=tasks)]*2)
+        self.assertEqual(plan['route'],'project')
+        self.assertEqual(plan['steps'][0][1],['role-0','role-1','role-2'])
+        with self.assertRaises(ValueError):
+            self.do('plan',**self.task)
+        proof={req:[str(i),'match',0] for ids,_,_ in plan['steps'] for i,req in enumerate(ids)}
+        with self.assertRaises(ValueError):
+            self.do('settle',**dict(args,thread='other'),receipts=proof)
+        with self.assertRaises(ValueError):
+            self.do('settle',**args,receipts={**proof,'G-newchat-1':['2','match',0]})
+        self.assertEqual(self.do('settle',**args,receipts=proof)['passed'],6)
+        self.assertEqual(lookup(root,'next')['anchors'],self.do('profile')['anchors'])
+        self.assertEqual(lookup(root,'next')['anchors'][2][:2],['M-newchat-2','M-newchat-1'])
+        with self.assertRaises(ValueError):
+            self.do('plan',**args,approved=True,rounds=[dict(tasks=tasks)])
+
+    def test_new_project(self):
+        project=self.env['HOME']
+        self.do('bind',scope='current',thread='origin',project=project,**self.bind)
+        self.assertEqual(self.do('profile',scope='current',thread='other',project=project)['route'],'project')
+        with self.assertRaises(ValueError):
+            self.do('profile',scope='current',thread='other',project=project+'/.codex')
+        with self.assertRaises(ValueError):
+            self.do('bind',scope='current',thread='third',project=project,**self.bind)

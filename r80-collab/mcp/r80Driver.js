@@ -15,7 +15,7 @@ const r80Driver = (()=>{
   if(!x.includes(body)||!x.includes(end))return 'pending'
   const tail=x.slice(x.indexOf(end)+end.length).split(/- textbox |- button "关闭面板"|\n\s*- heading "你说/)[0]
   if(!tail.includes(['已完成','复制对话详情','更多选项'][i])||tail.includes('展开全文')||i===2&&(!/paragraph: .*\n\s*- button "更多选项"/.test(tail)||s.split('\n').some(l=>l.includes('button')&&l.includes(id))))return 'pending'
-  const text=tail.split('\n').filter(l=>l.includes('paragraph: ')).map(l=>l.split('paragraph: ')[1]).join(' ').trim(),answer=text.replace(f,'').trim().replace('，',',').replaceAll(' ','')
+  const text=tail.split('\n').filter(l=>l.includes('paragraph: ')).map(l=>l.split('paragraph: ')[1].replace(/^"(\d+)"$/,'$1')).join(' ').trim(),answer=text.replace(f,'').trim().replace('，',',').replaceAll(' ','')
   if(!answer||answer!==j.expect||(!text.endsWith(f)&&text.includes('完成')))return 'inspect'
   if(text.endsWith(f))return [answer,'match',0]
   if(j.last!==text){j.last=text;j.time=Date.now();return 'stable'}
