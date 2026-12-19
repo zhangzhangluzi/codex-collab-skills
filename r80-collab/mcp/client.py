@@ -43,7 +43,7 @@ def call(args, cmd=None, env=None, tool="collaborate"):
             assert rpc(2, "tools/list", {})["tools"][0]["name"] == "collaborate"
             res = rpc(3, "tools/call", dict(name=tool, arguments=args))
             if res.get("isError"):
-                raise ValueError("hold")
+                raise ValueError(res["content"][0]["text"])
             return json.loads(res["content"][0]["text"])
         finally:
             p.stdin.close()

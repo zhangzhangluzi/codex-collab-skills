@@ -1,15 +1,11 @@
 # Codex 三方协作
 
-## R80 MCP 0.8.3
-
-[下载独立 MCP 安装包](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/mcp-v0.8.3/r80-collab-0.8.3-release.zip) · [安装与使用](r80-collab/MCP.md) · [发布说明及校验文件](https://github.com/zhangzhangluzi/codex-collab-skills/releases/tag/mcp-v0.8.3)
-
-在前台聊天中说明任务和可分享范围，再输入 **三方协作**。已有绑定时复用原会话。未绑定时，明确的协作请求默认包含为本项目新建并绑定三站会话，无需再次确认。首次真实任务完成后即可绑定。仅查询、没有任务或禁止外发时不会发送消息。
-
-登录、验证码由本人处理。若明确禁止新建，工具不会新建会话。详见 [新项目首次执行](r80-collab/MCP.md#新项目首次执行) 和 [同项目复用](r80-collab/MCP.md#同项目复用)。
-
-适用于 macOS 上的 Codex 桌面端。MCP 管理计划、编号和回执，Codex 使用内置浏览器操作 Gemini、AWS Quick 和 Muse。无需安装下方 Skill。已有 Skill 可保留，避免两套工具同时操作同一会话。
-
+## R80 MCP 0.9.1
+[下载独立 MCP 安装包](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/mcp-v0.9.1/r80-collab-0.9.1-release.zip) · [安装与使用](r80-collab/MCP.md) · [发布说明及校验文件](https://github.com/zhangzhangluzi/codex-collab-skills/releases/tag/mcp-v0.9.1)
+在 Codex 前台聊天中说明任务和可分享的范围，再输入 **三方协作**。已有绑定时复用原会话。未绑定时可根据明确授权新建并绑定三站会话。只查询、没有任务或禁止外发时不会发送。登录和验证码由本人处理。
+Gemini、AWS Quick 和 Muse 可以独立返回结果。某站忙碌或额度用完时，先交付其他站的结果。每次发送单独防重，断线后沿用原编号核实，不自动重发。
+新安装使用 `python3 -B install.py`。已有标准安装可运行 `python3 -B install.py --upgrade`。安装前核对 [SHA256SUMS](https://github.com/zhangzhangluzi/codex-collab-skills/releases/download/mcp-v0.9.1/SHA256SUMS)，重载桌面端后用 assess 确认版本。
+适用于 macOS 上的 Codex 桌面端。MCP 管理计划、编号和回执，Codex 使用内置浏览器操作网页。无需安装下方 Skill。已有 Skill 可保留，避免两套工具同时操作同一会话。
 ## Codex 协作技能 v1.2.2
 
 用 Codex 内置浏览器与 Gemini、AWS Quick 或 Muse 协作，按原编号找回同一轮答复并核验结果。可以单独调用一项服务，也可以从「三方协作」入口发起联审。
